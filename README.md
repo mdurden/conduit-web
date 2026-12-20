@@ -1,3 +1,24 @@
+> [!NOTE]
+> **This fork is one of three repositories in a DevOps take-home solution.**
+> Start at [`realworld-platform`](https://github.com/OWNER/realworld-platform):
+> its README covers the architecture, setup, design decisions and known gaps.
+>
+> | Repository | Role |
+> |---|---|
+> | [`realworld-platform`](https://github.com/OWNER/realworld-platform) | Terraform, Argo CD GitOps config, Helm chart, platform pipelines, docs |
+> | [`conduit-api`](https://github.com/OWNER/conduit-api) | Node/Express/Prisma API |
+> | **`conduit-web`** (this repo) | React frontend |
+>
+> Added in this fork, on top of upstream:
+> - `src/agent.js`: API root set at build time with `REACT_APP_API_ROOT`;
+>   it defaults to same-origin `/api`, which the load balancer routes to the API
+> - `Dockerfile` and `nginx.conf`: static build served by unprivileged nginx
+>   with security headers, SPA routing, `/healthz` and `/version.json`
+> - `.github/workflows/ci.yml`: build, image scan, container smoke test,
+>   push and deploy to dev
+>
+> Why three repositories: [ADR 0007](https://github.com/OWNER/realworld-platform/blob/main/docs/adr/0007-repository-layout.md).
+
 # ![React + Redux Example App](project-logo.png)
 
 [![RealWorld Frontend](https://img.shields.io/badge/realworld-frontend-%23783578.svg)](http://realworld.io)
