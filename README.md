@@ -12,8 +12,9 @@
 > Added in this fork, on top of upstream:
 > - `src/agent.js`: API root set at build time with `REACT_APP_API_ROOT`;
 >   it defaults to same-origin `/api`, which the load balancer routes to the API
-> - `Dockerfile` and `nginx.conf`: static build served by unprivileged nginx
->   with security headers, SPA routing, `/healthz` and `/version.json`
+> - `Dockerfile`, `nginx-main.conf` and `nginx.conf`: static build served by
+>   nginx on Alpine (non-root, read-only root filesystem), with security
+>   headers, SPA routing, `/healthz` and `/version.json`
 > - `.github/workflows/ci.yml`: build, image scan, container smoke test,
 >   push and deploy to dev
 >
