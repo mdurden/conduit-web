@@ -1,12 +1,12 @@
 > [!NOTE]
 > **This fork is one of three repositories in a DevOps take-home solution.**
-> Start at [`realworld-platform`](https://github.com/OWNER/realworld-platform):
+> Start at [`realworld-platform`](https://github.com/mdurden/realworld-platform):
 > its README covers the architecture, setup, design decisions and known gaps.
 >
 > | Repository | Role |
 > |---|---|
-> | [`realworld-platform`](https://github.com/OWNER/realworld-platform) | Terraform, Argo CD GitOps config, Helm chart, platform pipelines, docs |
-> | [`conduit-api`](https://github.com/OWNER/conduit-api) | Node/Express/Prisma API |
+> | [`realworld-platform`](https://github.com/mdurden/realworld-platform) | Terraform, Argo CD GitOps config, Helm chart, platform pipelines, docs |
+> | [`conduit-api`](https://github.com/mdurden/conduit-api) | Node/Express/Prisma API |
 > | **`conduit-web`** (this repo) | React frontend |
 >
 > Added in this fork, on top of upstream:
@@ -17,7 +17,7 @@
 > - `.github/workflows/ci.yml`: build, image scan, container smoke test,
 >   push and deploy to dev
 >
-> Why three repositories: [ADR 0007](https://github.com/OWNER/realworld-platform/blob/main/docs/adr/0007-repository-layout.md).
+> Why three repositories: [ADR 0007](https://github.com/mdurden/realworld-platform/blob/main/docs/adr/0007-repository-layout.md).
 
 # ![React + Redux Example App](project-logo.png)
 

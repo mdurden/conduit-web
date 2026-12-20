@@ -22,7 +22,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /src/build /usr/share/nginx/html
 ARG GIT_SHA=unknown
 LABEL org.opencontainers.image.revision=${GIT_SHA} \
-      org.opencontainers.image.source="https://github.com/OWNER/conduit-web"
+      org.opencontainers.image.source="https://github.com/mdurden/conduit-web"
 # uid 101 is the nginx user in nginx-unprivileged.
 USER 101
 EXPOSE 8080
