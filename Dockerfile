@@ -18,6 +18,11 @@ RUN npm run build \
  && printf '{"version":"%s"}\n' "${GIT_SHA}" > build/version.json
 
 FROM nginxinc/nginx-unprivileged:1.30-alpine AS runtime
+# The upstream image is rebuilt less often than Alpine publishes fixes. Pull in
+# patched packages (nginx, musl, zlib, busybox, libxml2, ...) at build time so
+# the Trivy gate only fails on vulnerabilities that have no fix yet.
+USER root
+RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /src/build /usr/share/nginx/html
 ARG GIT_SHA=unknown
