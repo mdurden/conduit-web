@@ -3,7 +3,9 @@ import _superagent from 'superagent';
 
 const superagent = superagentPromise(_superagent, global.Promise);
 
-const API_ROOT = 'https://conduit.productionready.io/api';
+// Same-origin by default: the ALB routes /api to the API service, so the
+// browser never needs CORS or a hard-coded backend host.
+const API_ROOT = process.env.REACT_APP_API_ROOT || '/api';
 
 const encode = encodeURIComponent;
 const responseBody = res => res.body;
