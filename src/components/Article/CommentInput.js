@@ -1,5 +1,6 @@
 import React from 'react';
 import agent from '../../agent';
+import { avatarSrc, showDefaultAvatar } from '../../avatar';
 import { connect } from 'react-redux';
 import { ADD_COMMENT } from '../../constants/actionTypes';
 
@@ -41,7 +42,8 @@ class CommentInput extends React.Component {
         </div>
         <div className="card-footer">
           <img
-            src={this.props.currentUser.image}
+            src={avatarSrc(this.props.currentUser.image)}
+            onError={showDefaultAvatar}
             className="comment-author-img"
             alt={this.props.currentUser.username} />
           <button

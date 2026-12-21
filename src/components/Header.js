@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { avatarSrc, showDefaultAvatar } from '../avatar';
 
 const LoggedOutView = props => {
   if (!props.currentUser) {
@@ -57,7 +58,7 @@ const LoggedInView = props => {
           <Link
             to={`/@${props.currentUser.username}`}
             className="nav-link">
-            <img src={props.currentUser.image} className="user-pic" alt={props.currentUser.username} />
+            <img src={avatarSrc(props.currentUser.image)} onError={showDefaultAvatar} className="user-pic" alt={props.currentUser.username} />
             {props.currentUser.username}
           </Link>
         </li>

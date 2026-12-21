@@ -2,6 +2,7 @@ import ArticleList from './ArticleList';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import agent from '../agent';
+import { avatarSrc, showDefaultAvatar } from '../avatar';
 import { connect } from 'react-redux';
 import {
   FOLLOW_USER,
@@ -125,7 +126,7 @@ class Profile extends React.Component {
             <div className="row">
               <div className="col-xs-12 col-md-10 offset-md-1">
 
-                <img src={profile.image} className="user-img" alt={profile.username} />
+                <img src={avatarSrc(profile.image)} onError={showDefaultAvatar} className="user-img" alt={profile.username} />
                 <h4>{profile.username}</h4>
                 <p>{profile.bio}</p>
 

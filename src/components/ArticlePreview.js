@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import agent from '../agent';
+import { avatarSrc, showDefaultAvatar } from '../avatar';
 import { connect } from 'react-redux';
 import { ARTICLE_FAVORITED, ARTICLE_UNFAVORITED } from '../constants/actionTypes';
 
@@ -37,7 +38,7 @@ const ArticlePreview = props => {
     <div className="article-preview">
       <div className="article-meta">
         <Link to={`/@${article.author.username}`}>
-          <img src={article.author.image} alt={article.author.username} />
+          <img src={avatarSrc(article.author.image)} onError={showDefaultAvatar} alt={article.author.username} />
         </Link>
 
         <div className="info">
