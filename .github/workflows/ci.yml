@@ -74,6 +74,9 @@ jobs:
           curl -fsS localhost:8080/article/some-slug | grep -q '<div id="root">'
           # version.json carries the commit
           test "$(curl -fsS localhost:8080/version.json | jq -r .version)" = "${GITHUB_SHA}"
+          # the bundled theme is served as CSS (a missing file would fall
+          # back to index.html with status 200, so check the type)
+          curl -fsSI localhost:8080/main.css | grep -qi '^content-type: text/css'
           # security headers present
           curl -fsSI localhost:8080/ | grep -qi '^x-content-type-options: nosniff'
           docker logs web
